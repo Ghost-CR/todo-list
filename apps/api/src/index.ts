@@ -5,14 +5,14 @@ import { resourceLimits } from 'node:worker_threads';
 
 const fastify = Fastify({ logger: true });
 
-// Registrar CORS para que el frontend pueda conectarse después
+// Registrar CORS para que cualqueir frontend se conecte y permite los metodos
 await fastify.register(cors, { 
   origin: true,
   methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'], // Permitimos todos los métodos que usamos
   allowedHeaders: ['Content-Type']
 });
 
-// 1. Ruta para obtener todos los ToDos
+// 1. Ruta para obtener "todos" los ToDos
 fastify.get('/todos', async () => {
   return await TodoService.getAll();
 });
@@ -21,6 +21,7 @@ fastify.get('/todos', async () => {
 fastify.post('/todos', async (request, reply) => {
   const { title } = request.body as { title: string };
   
+  //Valida que haya un título
   if (!title) {
     return reply.status(400).send({ error: 'El título es obligatorio' });
   }
