@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "preserveSymlinks": true,
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@todo/db": ["../../packages/db/schema.ts"],
+      "@todo/db/*": ["../../packages/db/*"]
+    }, 
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "checkJs": false,
+    "strict": true,
+    "noImplicitAny": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "dist",
+    "rootDir": "../../", 
+    "composite": true,
+  },
+  "include": ["src/**/*", "../../packages/db/**/*"],
+  "exclude": ["node_modules", "**/*.spec.ts"]
+}

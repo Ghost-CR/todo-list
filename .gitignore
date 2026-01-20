@@ -1,0 +1,19 @@
+# Dependencias
+node_modules/
+.pnpm-debug.log
+
+# Compilación
+dist/
+build/
+.next/
+
+# Variables de entorno (Seguridad)
+.env
+.env.local
+
+# Docker y Bases de datos
+postgres_data/
+
+# OS
+.DS_Store
+Thumbs.db
