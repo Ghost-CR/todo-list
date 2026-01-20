@@ -1,136 +1,107 @@
-# ToDo List API 📝
+# Full-Stack ToDo Monorepo (Layered Architecture)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/your-repo/your-workflow.yml?style=for-the-badge)](https://github.com/your-repo/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](http://makeapullrequest.com)
-
-A modern and robust ToDo List API built as a monorepo using Turborepo, pnpm, Fastify, and Drizzle ORM.
+Este proyecto es una aplicación de lista de tareas (ToDo) robusta, construida bajo una **Arquitectura en Capas (Layered Architecture)** y gestionada dentro de un **Monorepo**. El objetivo principal es demostrar la separación de responsabilidades, el uso de tipos compartidos y una comunicación eficiente entre el Frontend y el Backend.
 
 ---
 
-## ✨ Features
+## Arquitectura del Sistema
 
-- **Modern Tech Stack**: Built with TypeScript, Fastify, and PostgreSQL.
-- **Type-Safe ORM**: Uses Drizzle ORM for type-safe database queries.
-- **Monorepo Architecture**: Organized as a monorepo with `pnpm` workspaces and `Turborepo` for efficient builds and development.
-- **Containerized**: Includes a `docker-compose` setup for easy local database management.
+Decidimos implementar una arquitectura (Layered Architecture) en capas para garantizar que el sistema sea escalable, testeable y fácil de mantener.
 
----
 
-## 🛠️ Tech Stack
 
-| Component         | Technology                                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------------------------ |
-| **Monorepo**      | [Turborepo](https://turbo.build/repo), [pnpm](https://pnpm.io/)                                          |
-| **Backend**       | [Fastify](https://fastify.dev/), [TypeScript](https://www.typescriptlang.org/)                          |
-| **Database**      | [PostgreSQL](https://www.postgresql.org/)                                                              |
-| **ORM**           | [Drizzle ORM](https://orm.drizzle.team/)                                                                 |
-| **Containerization** | [Docker](https://www.docker.com/)                                                                      |
+### Capas del Proyecto:
+* **Presentation Layer (Web):** Desarrollada con **React 19**, **Vite** y **Tailwind CSS**. Se encarga puramente de la interfaz y la captura de eventos.
+* **Client Data Layer:** Gestionada por **TanStack Query**, encargada del caching, sincronización de datos y manejo de estados asíncronos.
+* **Backend Entry Point (API):** Un servidor **Fastify** que actúa como controlador y puerta de enlace (Gateway) para las peticiones del cliente.
+* **Service Layer:** Contiene la lógica de negocio central, aislando las reglas de la aplicación de la infraestructura de transporte (HTTP).
+* **Data Layer (Persistence):** Uso de **Drizzle ORM** con **PostgreSQL**. Se encarga de la comunicación directa con la base de datos y la gestión del esquema.
 
 ---
 
-## 📂 Project Structure
+## 🛠️ Tecnologías Utilizadas
 
-This project is a monorepo with the following structure:
+### Core
+- **Monorepo:** pnpm Workspaces
+- **Lenguaje:** TypeScript (Tipado estricto compartido)
+- **Base de Datos:** PostgreSQL corriendo en Docker
 
-```
-.
-├── apps
-│   └── api/          # The main Fastify API
-├── packages
-│   └── db/           # Drizzle schema, migrations, and DB client
-├── docker-compose.yml # Docker configuration for services (e.g., database)
-├── package.json
-└── turbo.json        # Turborepo configuration
-```
+### Frontend
+- **Framework:** React 19
+- **Estilos:** Tailwind CSS
+- **Iconos:** Lucide React
+- **Data Fetching:** TanStack Query (v5)
 
--   `apps/api`: Contains the main application logic for the ToDo API.
--   `packages/db`: A shared package for the database schema and Drizzle ORM configuration.
+### Backend
+- **Framework:** Fastify
+- **ORM:** Drizzle ORM
+- **Seguridad:** CORS Middleware
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Guía de Inicio Rápido
 
-Follow these instructions to get the project up and running on your local machine.
+Sigue estos pasos para levantar el entorno de desarrollo local.
 
-### Prerequisites
+### 1. Requisitos Previos
+- Docker y Docker Desktop
+- Node.js v20+
+- pnpm (`npm install -g pnpm`)
 
--   [Node.js](https://nodejs.org/en/) (v18 or higher)
--   [pnpm](https://pnpm.io/installation)
--   [Docker](https://www.docker.com/get-started)
-
-### 1. Clone the Repository
-
+### 2. Levantar la Infraestructura
+Inicia el contenedor de la base de datos:
 ```bash
-git clone <your-repository-url>
-cd ToDo-list
+docker-compose up -d
+
 ```
 
-### 2. Install Dependencies
+### 3. Instalar Dependencias
 
-Install all project dependencies using `pnpm`.
+Desde la raíz del proyecto:
 
 ```bash
 pnpm install
+
 ```
 
-### 3. Start the Database
+### 4. Sincronizar Base de Datos
 
-The included `docker-compose.yml` file sets up a PostgreSQL database. Run the following command to start it in the background:
-
-```bash
-docker-compose up -d
-```
-
-### 4. Run Migrations
-
-Push the Drizzle schema to your new database container.
+Ejecuta las migraciones/push para crear las tablas en PostgreSQL:
 
 ```bash
 pnpm --filter @todo/db db:push
+
 ```
 
-### 5. Run the Development Server
+### 5. Iniciar Aplicaciones
 
-Start the API in development mode. Turborepo will handle running the necessary tasks.
+Lanza el frontend y el backend simultáneamente:
 
 ```bash
 pnpm dev
-```
 
-The API will be available at `http://localhost:3000` (or the configured port).
-
----
-
-## 📜 Available Scripts
-
-The following scripts are available at the root of the project and are managed by Turborepo.
-
--   `pnpm dev`: Starts the development server for all apps.
--   `pnpm build`: Builds all packages and apps for production.
--   `pnpm test`: Runs tests across the monorepo.
-
----
-
-## 🔀 API Endpoints
-
-Here are the basic endpoints provided by the API:
-
-| Method   | Endpoint      | Description              |
-| -------- | ------------- | ------------------------ |
-| `GET`    | `/todos`      | Get all ToDo items.      |
-| `POST`   | `/todos`      | Create a new ToDo item.  |
-
-**Example `POST` body:**
-
-```json
-{
-  "title": "Learn Drizzle ORM"
-}
 ```
 
 ---
 
-## 📄 License
+## 📁 Estructura del Monorepo
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE.md) file for details.
+```text
+├── apps/
+│   ├── api/          # Backend Fastify (Service Layer & Entry Point)
+│   └── web/          # Frontend React (Presentation Layer)
+├── packages/
+│   └── db/           # Configuración de Drizzle, Esquema y Tipos compartidos
+├── docker-compose.yml
+└── pnpm-workspace.yaml
+
+```
+
+---
+
+## 💡 Funcionalidades Implementadas
+
+* [x] **CRUD Completo:** Crear, Leer, Actualizar y Borrar tareas.
+* [x] **Edición Inline:** Doble click para editar el nombre de la tarea.
+* [x] **Estado en Tiempo Real:** Checkbox para marcar tareas completadas sincronizado con la DB.
+* [x] **Arquitectura Profesional:** Separación clara entre lógica de negocio y transporte.
